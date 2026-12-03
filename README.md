@@ -43,10 +43,10 @@ The URL currently configured is `https://psychwire.patmayo.com`. Until that cust
 src/
   assets/female-doctor-white-coat-portrait.webp   Hero photo (optimised at build)
   components/              Header, Hero, About, Courses, CourseCard, Contact, Footer, StructuredData
-  data/site.ts             Name, title, bio, email, location
+  data/site.ts             Name, title, bio, email, location, page metadata (title and descriptions)
   data/courses.ts          Typed course data (renders cards AND JSON-LD)
   layouts/BaseLayout.astro <head>, meta, skip link
-  pages/index.astro        Page composition and meta text
+  pages/index.astro        Page composition only
   styles/global.css        Tokens, base styles and BEM blocks
 public/                    favicon.svg
   (src/pages/robots.txt.ts generates robots.txt from the configured site URL)
@@ -59,6 +59,7 @@ astro.config.mjs
 - `og:image` (with width, height and alt) is generated from the hero photo (a dedicated 1200×630 JPEG, `src/assets/og-image.jpg`, cropped from the hero portrait); `og:site_name` is set.
 - `StructuredData.astro` emits one JSON-LD `@graph` in the static HTML: a `Person` (name, job title, bio, email, Sydney/AU address) and three `Course` entries generated from `courses.ts`. Courses reference the Person through `@id` as `provider` and as the `instructor` of an online `CourseInstance`. `timeRequired` is included only for the two courses whose length maps cleanly to an ISO 8601 duration; the monthly supervision course has none.
 - Nothing is invented: no prices, ratings, dates, accreditation, course URLs or credentials.
+- The site is currently set to `noindex` (`meta.noindex` in `src/data/site.ts`) now that the assessment review is finished, so it stays out of search results. Set it to `false` to allow indexing again. `robots.txt` still allows crawling so search engines can read the tag.
 - `sitemap-index.xml` is produced by the official integration; `robots.txt` references it.
 
 ## Accessibility notes
@@ -68,7 +69,7 @@ astro.config.mjs
 - One `h1`, then `h2` sections and `h3` course titles.
 - Visible 3px focus ring (a contrasting orange-brown); navigation links have comfortable touch targets.
 - Hero image has descriptive alt text, states it is a stock photo and does not claim to show Dr Rivera. Width and height are set to prevent layout shift; it loads eagerly with high fetch priority.
-- Navigation is plain wrapping links, so it works on mobile without JavaScript. Smooth scrolling is disabled under `prefers-reduced-motion`. No ARIA beyond the `aria-label` that distinguishes the navigation landmark.
+- Navigation is plain wrapping links, so it works on mobile without JavaScript. The page uses no animation, transitions or smooth scrolling, so there is no motion to reduce. No ARIA beyond the `aria-label` that distinguishes the navigation landmark.
 
 ## Placeholder course links
 

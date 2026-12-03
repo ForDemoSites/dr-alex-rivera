@@ -13,3 +13,17 @@ export const site = {
     country: 'AU',
   },
 } as const;
+
+/** Page metadata: search results and social previews. Kept with the rest of the content. */
+export const meta = {
+  /** Browser tab, search result headline and og:title. */
+  title: `${site.name} | ${site.title}`,
+  /** Meta description (146 characters). */
+  description:
+    'Dr Alex Rivera is a clinical psychologist in Sydney who trains psychologists, counsellors and social workers in Acceptance and Commitment Therapy.',
+  /** Shorter text for social previews, which truncate near 125 characters. */
+  ogDescription:
+    'Clinical psychologist in Sydney training psychologists, counsellors and social workers in Acceptance and Commitment Therapy.',
+  /** Keeps this demo site out of search results. Set to false to allow indexing. */
+  noindex: true,
+} as const;

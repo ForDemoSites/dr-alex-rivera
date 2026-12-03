@@ -8,11 +8,13 @@ interface Props {
   description: string;
   /** Shorter text for social previews. Defaults to description. */
   ogDescription?: string;
+  /** Adds a robots noindex tag so search engines skip the page. */
+  noindex?: boolean;
   /** A real share image. Omit to skip og:image. */
   ogImage?: { src: string; width: number; height: number; alt: string };
 }
 
-const { title, description, ogDescription, ogImage } = Astro.props;
+const { title, description, ogDescription, noindex = false, ogImage } = Astro.props;
 const siteName = site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImageUrl = ogImage ? new URL(ogImage.src, Astro.site).href : undefined;
@@ -25,6 +27,7 @@ const ogImageUrl = ogImage ? new URL(ogImage.src, Astro.site).href : undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
